@@ -1,41 +1,163 @@
 .header-outer-container {
     position: sticky;
     top: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     background-color: rgb(20, 20, 20);
-    height: 15vh;
+    height: 68px;
     color: white;
     transition: all 0.5s;
     transition-timing-function: ease-in;
-    z-index: 1;
+    z-index: 10;
+}
+
+.header_container {
+    width: min(94%, 1600px);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
 }
 
 .nav_black {
     background-color: rgb(20, 20, 20);
 }
 
-.header_container {
-    width: 90%;
+.header_left {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 28px;
+    min-width: 0;
 }
 
-.header_left ul {
-    width: 140%;
+.header_logo {
+    width: 100px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.header_nav ul,
+.header_right ul {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     list-style: none;
     cursor: pointer;
+}
+
+.header_nav ul {
+    gap: clamp(10px, 1.5vw, 24px);
+    white-space: nowrap;
+}
+
+.header_nav li,
+.header_right li {
+    transition: color 0.2s;
+}
+
+.header_nav li:hover,
+.header_right li:hover {
+    color: #b3b3b3;
 }
 
 .header_right ul {
-    width: 120%;
-    display: flex;
-    justify-content: space-around;
-    list-style: none;
+    gap: clamp(8px, 1vw, 16px);
+}
+
+.menu_toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    padding: 4px;
     cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .header_left {
+        gap: 18px;
+    }
+
+    .header_nav ul {
+        gap: 12px;
+        font-size: 0.9rem;
+    }
+
+    .header_nav li:last-child {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-outer-container {
+        height: 60px;
+    }
+
+    .header_container {
+        width: 92%;
+    }
+
+    .header_left {
+        gap: 12px;
+    }
+
+    .header_logo {
+        width: 82px;
+    }
+
+    .menu_toggle {
+        display: flex;
+        order: -1;
+    }
+
+    .header_nav {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background: rgba(20, 20, 20, 0.98);
+        transition: max-height 0.25s ease;
+    }
+
+    .header_nav_open {
+        max-height: 320px;
+    }
+
+    .header_nav ul {
+        width: 92%;
+        margin: 0 auto;
+        padding: 8px 0 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 20px;
+        font-size: 0.95rem;
+    }
+
+    .header_nav li {
+        padding: 9px 0;
+    }
+
+    .header_nav li:last-child {
+        display: list-item;
+    }
+
+    .notification_icon,
+    .dropdown_icon {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .header_logo {
+        width: 72px;
+    }
+
+    .header_right ul {
+        gap: 4px;
+    }
+
+    .account_icon {
+        display: none;
+    }
 }
