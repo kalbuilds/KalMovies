@@ -6,20 +6,23 @@
 }
 
 .footer_inner_container {
-    width: 60%;
+    width: min(72%, 1100px);
+    padding: 36px 0 24px;
 }
 
 .footer_icons {
-    width: 12%;
+    width: auto;
     display: flex;
-    justify-content: space-between;
+    gap: 18px;
     margin-left: 10px;
+    margin-bottom: 24px;
     color: #fff;
 }
 
 .footer_data {
     display: flex;
     justify-content: space-between;
+    gap: 24px;
 }
 
 .footer_data ul{
@@ -27,7 +30,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    height: 12vh;
+    gap: 14px;
 }
 
 .footer_data ul li {
@@ -39,7 +42,8 @@
     align-items: center;
     justify-content: center;
     border: #fff 1px solid;
-    width: 15%;
+    width: fit-content;
+    padding: 6px 10px;
     margin: 10px 0;
     cursor: pointer;
 }
@@ -47,4 +51,45 @@
 .copy-write {
     font-size: 12px;
     margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .footer_inner_container {
+        width: 90%;
+    }
+
+    .footer_data {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 32px;
+    }
+
+    .footer_data ul {
+        height: auto;
+        gap: 12px;
+    }
+
+    .footer_icons {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer_inner_container {
+        width: 88%;
+        padding-top: 28px;
+    }
+
+    .footer_data {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .footer_data ul {
+        gap: 8px;
+    }
+
+    .service_code {
+        margin-top: 20px;
+    }
 }

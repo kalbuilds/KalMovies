@@ -47,7 +47,7 @@ function Footer() {
           <div className="service_code">
             <p>Service Code</p>
           </div>
-          <div className="copy-write">I&copy; 2025-2026 KalMOvies, Inc.</div>
+          <div className="copy-write">&copy; 2025-2026 KalMovies, Inc.</div>
         </div>
       </div>
     </>
