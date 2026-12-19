@@ -1,13 +1,15 @@
 .hero {
-  height: 80vh;
-  margin-bottom: 0px;
+  position: relative;
+  height: clamp(520px, 80vh, 760px);
   color: white;
-  object-fit: contain;
+  overflow: hidden;
 }
 
 .hero_contents {
   margin-left: clamp(20px, 4vw, 60px);
-  padding-top: clamp(180px, 35vh, 350px);
+  padding-top: clamp(170px, 28vh, 260px);
+  position: relative;
+  z-index: 2;
 }
 
 .hero_title {
@@ -18,7 +20,7 @@
 }
 
 .hero_description {
-  line-height: 1;
+  line-height: 1.45;
   padding: 1rem 0;
   /* font-size: 1rem;
     max-width: 360px; */
@@ -55,11 +57,59 @@
 }
 
 .hero_fadeBottom {
-  height: 40vh;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  z-index: 1;
   background-image: linear-gradient(
     180deg,
     transparent,
     rgb(37, 37, 37, 0.91),
     #111
   );
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: clamp(460px, 72vh, 620px);
+  }
+
+  .hero_contents {
+    width: calc(100% - 40px);
+    margin-left: 20px;
+    padding-top: clamp(150px, 26vh, 220px);
+  }
+
+  .hero_description {
+    max-width: 90%;
+  }
+
+  .hero_button {
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 520px;
+  }
+
+  .hero_contents {
+    width: calc(100% - 32px);
+    margin-left: 16px;
+  }
+
+  .hero_title {
+    max-width: 100%;
+  }
+
+  .hero_description {
+    max-width: 100%;
+  }
+
+  .hero_button {
+    padding: 0.65rem 1.15rem;
+  }
 }
