@@ -66,7 +66,11 @@ function Row({ title, fetchUrl, isLargeRow }) {
         ))}
       </div>
 
-      {trailerUrl && <YouTube videoId={trailerUrl} opts={opts} />}
+      {trailerUrl && (
+        <div className="row_trailer">
+          <YouTube videoId={trailerUrl} opts={opts} />
+        </div>
+      )}
     </div>
   );
 }

@@ -22,9 +22,11 @@
 }
 
 .row_poster {
-    width: 100%;
+    width: clamp(220px, 28vw, 360px);
+    max-width: none;
+    flex: 0 0 clamp(220px, 28vw, 360px);
     object-fit: contain;
-    max-height: clamp(80px, 10vw, 150px);
+    height: clamp(124px, 15.75vw, 202px);
     margin-right: 10px;
     transition: transform 450ms;
     cursor: pointer;
@@ -35,11 +37,25 @@
 }
 
 .row_posterLarge {
-    max-height: clamp(180px, 20vw, 250px);
+    width: clamp(120px, 13vw, 210px);
+    flex-basis: clamp(120px, 13vw, 210px);
+    height: clamp(180px, 19.5vw, 315px);
 }
 
 .row_posterLarge:hover {
     transform: scale(1.09);
+}
+
+.row_trailer {
+    width: 100%;
+    max-width: 900px;
+    margin: 10px auto 20px;
+}
+
+.row_trailer iframe {
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+    height: auto;
 }
 
 @media (max-width: 600px) {
@@ -52,12 +68,16 @@
     }
 
     .row_poster {
-        max-height: 100px;
+        width: 180px;
+        flex-basis: 180px;
+        height: 102px;
         margin-right: 8px;
     }
 
     .row_posterLarge {
-        max-height: 160px;
+        width: 120px;
+        flex-basis: 120px;
+        height: 180px;
     }
 }
 
